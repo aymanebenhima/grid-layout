@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn CSS Grid Layout</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Basic styling for the documentation */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            margin-bottom: 2rem;
+            border-radius: 5px;
+        }
+        
+        header h1 {
+            text-align: center;
+            margin: 0;
+            padding: 0.5rem;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0 0;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: #34495e;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+        
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        
+        code {
+            background-color: #e9ecef;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        
+        pre code {
+            background-color: transparent;
+            padding: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 1rem 0;
+            margin-top: 2rem;
+            border-top: 1px solid #ddd;
+            color: #7f8c8d;
+        }
+        
+        .grid-example {
+            display: grid;
+            gap: 10px;
+            margin: 1rem 0;
+            padding: 1rem;
+            background-color: #ecf0f1;
+            border-radius: 5px;
+        }
+        
+        .grid-item {
+            background-color: #3498db;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            border-radius: 4px;
+        }
+        
+        .grid-item:nth-child(even) {
+            background-color: #2980b9;
+        }
+        
+        .property-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        .property-table th, .property-table td {
+            border: 1px solid #ddd;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .property-table th {
+            background-color: #3498db;
+            color: white;
+        }
+        
+        .property-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>CSS Grid Layout Documentation</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Documentation</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="introduction">
+            <h2>Introduction to CSS Grid</h2>
+            <p>CSS Grid Layout is a powerful two-dimensional layout system for the web. Unlike Flexbox which is largely one-dimensional, Grid allows you to create complex layouts with both rows and columns simultaneously. It has revolutionized web layout design by providing a more intuitive and flexible way to structure content.</p>
+            <p>Grid Layout works by dividing a container into a grid of cells, where you can place elements precisely where you want them. This system eliminates the need for floats, positioning hacks, and other workarounds that developers have traditionally used for complex layouts.</p>
+        </section>
+        
+        <section id="grid-container">
+            <h2>The Grid Container</h2>
+            <p>To create a grid layout, you first define a container element as a grid using <code>display: grid</code> or <code>display: inline-grid</code>. Once defined, all direct children of this container become grid items.</p>
+            
+            <h3>Grid Template Properties</h3>
+            <p>Use <code>grid-template-columns</code> and <code>grid-template-rows</code> to define the structure of your grid:</p>
+            <pre><code>
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* 3 equal-width columns */
+    grid-template-rows: 100px 200px; /* 2 rows with specified heights */
+    gap: 10px; /* space between grid items */
+}
+            </code></pre>
+            
+            <h3>Grid Gap Properties</h3>
+            <p>The <code>gap</code> property (formerly <code>grid-gap</code>) creates space between grid items:</p>
+            <pre><code>
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px; /* row and column gap of 20px */
+    /* Or specify separately: */
+    /* row-gap: 10px; */
+    /* column-gap: 20px; */
+}
+            </code></pre>
+            
+            <h3>Implicit vs Explicit Grid</h3>
+            <p>The explicit grid is defined by <code>grid-template-columns</code> and <code>grid-template-rows</code>. When grid items are placed outside this explicit grid, the browser creates implicit grid tracks. You can control the size of these implicit tracks with:</p>
+            <pre><code>
+.container {
+    display: grid;
+    grid-template-columns: 100px 100px; /* explicit: 2 columns */
+    grid-auto-rows: 50px; /* implicit rows will be 50px tall */
+    grid-auto-columns: 80px; /* implicit columns will be 80px wide */
+}
+            </code></pre>
+        </section>
+        
+        <section id="grid-items">
+            <h2>Grid Items</h2>
+            <p>Direct children of a grid container automatically become grid items. You can control their placement and sizing using various properties.</p>
+            
+            <h3>Grid Placement Properties</h3>
+            <p>Items can be placed using line numbers, names, or spans:</p>
+            <pre><code>
+.item {
+    /* Using line numbers */
+    grid-column-start: 1;
+    grid-column-end: 3;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    
+    /* Shorthand for above */
+    grid-column: 1 / 3;
+    grid-row: 1 / 2;
+    
+    /* Using span */
+    grid-column: 1 / span 2;
+    grid-row: 1 / span 1;
+}
+            </code></pre>
+            
+            <h3>Grid Item Alignment</h3>
+            <p>You can align items within their grid areas:</p>
+            <pre><code>
+.item {
+    /* Align items along the row (horizontal) axis */
+    justify-self: start | end | center | stretch;
+    
+    /* Align items along the column (vertical) axis */
+    align-self: start | end | center | stretch;
+    
+    /* Shorthand for both */
+    place-self: <align-self> <justify-self>;
+}
+            </code></pre>
+        </section>
+        
+        <section id="grid-area">
+            <h2>Grid Area</h2>
+            <p>The <code>grid-area</code> property is a shorthand for <code>grid-row-start</code>, <code>grid-column-start</code>, <code>grid-row-end</code>, and <code>grid-column-end</code>. It allows you to define a grid item's size and location in a single declaration.</p>
+            
+            <h3>Named Grid Areas</h3>
+            <p>You can name grid areas using the <code>grid-template-areas</code> property on the grid container. This creates a visual representation of your layout:</p>
+            <pre><code>
+.container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: auto;
+    grid-template-areas:
+        "header header header"
+        "sidebar main main"
+        "footer footer footer";
+    gap: 10px;
+}
+
+.header {
+    grid-area: header;
+}
+
+.sidebar {
+    grid-area: sidebar;
+}
+
+.main {
+    grid-area: main;
+}
+
+.footer {
+    grid-area: footer;
+}
+            </code></pre>
+            
+            <h3>Using grid-area with line numbers</h3>
+            <p>You can also use <code>grid-area</code> with line numbers:</p>
+            <pre><code>
+.item {
+    /* grid-area: row-start / column-start / row-end / column-end */
+    grid-area: 1 / 1 / 3 / 3; /* Spans from row 1 to 3 and column 1 to 3 */
+}
+            </code></pre>
+        </section>
+        
+        <section id="advanced-grid">
+            <h2>Advanced Grid Concepts</h2>
+            
+            <h3>Fractional Units (fr)</h3>
+            <p>The <code>fr</code> unit represents a fraction of the available space in the grid container:</p>
+            <pre><code>
+.container {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr; /* Middle column takes twice the space */
+}
+            </code></pre>
+            
+            <h3>minmax() Function</h3>
+            <p>The <code>minmax()</code> function defines a size range for grid tracks:</p>
+            <pre><code>
+.container {
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 3fr;
+    grid-auto-rows: minmax(100px, auto);
+}
+            </code></pre>
+            
+            <h3>repeat() Function</h3>
+            <p>The <code>repeat()</code> function reduces repetition when defining multiple tracks:</p>
+            <pre><code>
+.container {
+    display: grid;
+    /* Instead of: 1fr 1fr 1fr 1fr 1fr */
+    grid-template-columns: repeat(5, 1fr);
+    
+    /* Complex patterns */
+    grid-template-columns: repeat(3, 1fr 2fr); /* Pattern: 1fr 2fr 1fr 2fr 1fr 2fr */
+}
+            </code></pre>
+            
+            <h3>Grid Container Alignment</h3>
+            <p>You can align the entire grid within its container:</p>
+            <pre><code>
+.container {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(2, 100px);
+    
+    /* Align grid along the row (horizontal) axis */
+    justify-content: start | end | center | stretch | space-around | space-between | space-evenly;
+    
+    /* Align grid along the column (vertical) axis */
+    align-content: start | end | center | stretch | space-around | space-between | space-evenly;
+    
+    /* Shorthand for both */
+    place-content: <align-content> <justify-content>;
+}
+            </code></pre>
+        </section>
+        
+        <section id="grid-properties">
+            <h2>CSS Grid Properties Reference</h2>
+            
+            <h3>Grid Container Properties</h3>
+            <table class="property-table">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Description</th>
+                        <th>Values</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>display</code></td>
+                        <td>Defines the element as a grid container</td>
+                        <td><code>grid</code> | <code>inline-grid</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-template-columns</code></td>
+                        <td>Defines the columns of the grid</td>
+                        <td>track sizes, <code>repeat()</code>, <code>minmax()</code>, <code>auto</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-template-rows</code></td>
+                        <td>Defines the rows of the grid</td>
+                        <td>track sizes, <code>repeat()</code>, <code>minmax()</code>, <code>auto</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-template-areas</code></td>
+                        <td>Defines named grid areas</td>
+                        <td>grid area names, <code>.</code> (empty cell)</td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-template</code></td>
+                        <td>Shorthand for rows, columns, and areas</td>
+                        <td><code>none</code> | <code>grid-template-rows</code> / <code>grid-template-columns</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>gap</code></td>
+                        <td>Shorthand for row-gap and column-gap</td>
+                        <td><code>row-gap</code> <code>column-gap</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>justify-items</code></td>
+                        <td>Default horizontal alignment for all items</td>
+                        <td><code>start</code> | <code>end</code> | <code>center</code> | <code>stretch</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>align-items</code></td>
+                        <td>Default vertical alignment for all items</td>
+                        <td><code>start</code> | <code>end</code> | <code>center</code> | <code>stretch</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>place-items</code></td>
+                        <td>Shorthand for align-items and justify-items</td>
+                        <td><code>align-items</code> <code>justify-items</code></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3>Grid Item Properties</h3>
+            <table class="property-table">
+                <thead>
+                    <tr>
+                        <th>Property</th>
+                        <th>Description</th>
+                        <th>Values</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>grid-column-start</code></td>
+                        <td>Starting position along the column axis</td>
+                        <td>line number, name, <code>span</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-column-end</code></td>
+                        <td>Ending position along the column axis</td>
+                        <td>line number, name, <code>span</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-row-start</code></td>
+                        <td>Starting position along the row axis</td>
+                        <td>line number, name, <code>span</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-row-end</code></td>
+                        <td>Ending position along the row axis</td>
+                        <td>line number, name, <code>span</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-column</code></td>
+                        <td>Shorthand for grid-column-start and grid-column-end</td>
+                        <td><code>start-line</code> / <code>end-line</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-row</code></td>
+                        <td>Shorthand for grid-row-start and grid-row-end</td>
+                        <td><code>start-line</code> / <code>end-line</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid-area</code></td>
+                        <td>Shorthand for all placement properties or a named area</td>
+                        <td>name | <code>row-start</code> / <code>column-start</code> / <code>row-end</code> / <code>column-end</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>justify-self</code></td>
+                        <td>Horizontal alignment for a single item</td>
+                        <td><code>start</code> | <code>end</code> | <code>center</code> | <code>stretch</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>align-self</code></td>
+                        <td>Vertical alignment for a single item</td>
+                        <td><code>start</code> | <code>end</code> | <code>center</code> | <code>stretch</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>place-self</code></td>
+                        <td>Shorthand for align-self and justify-self</td>
+                        <td><code>align-self</code> <code>justify-self</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        
+        <section id="examples">
+            <h2>Practical Examples</h2>
+            
+            <h3>Basic Grid Layout</h3>
+            <div class="grid-example" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: 100px 200px;">
+                <div class="grid-item">Item 1</div>
+                <div class="grid-item">Item 2</div>
+                <div class="grid-item">Item 3</div>
+                <div class="grid-item">Item 4</div>
+                <div class="grid-item">Item 5</div>
+                <div class="grid-item">Item 6</div>
+            </div>
+            
+            <h3>Grid with Named Areas</h3>
+            <div class="grid-example" style="
+                grid-template-columns: 1fr 3fr;
+                grid-template-rows: 80px auto 80px;
+                grid-template-areas:
+                    'header header'
+                    'sidebar content'
+                    'footer footer';
+                height: 400px;
+            ">
+                <div class="grid-item" style="grid-area: header;">Header</div>
+                <div class="grid-item" style="grid-area: sidebar;">Sidebar</div>
+                <div class="grid-item" style="grid-area: content;">Main Content</div>
+                <div class="grid-item" style="grid-area: footer;">Footer</div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Learn CSS Grid</p>
+    </footer>
+</body>
+</html>
